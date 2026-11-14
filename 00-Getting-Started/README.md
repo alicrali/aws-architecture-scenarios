@@ -1,0 +1,14 @@
+# Getting Started
+
+Start with the architecture fundamentals, then use the Well-Architected Framework as a review lens while studying the scenarios.
+
+## Learning path
+
+1. [AWS Architecture Fundamentals](AWS-Architecture-Fundamentals.md)
+2. [AWS Well-Architected Framework](AWS-Well-Architected-Framework.md)
+3. Pick a scenario from the [repository home](../README.md) and trace its requirements to its design decision.
+4. Use the [Scenario Template](Scenario-Template.md) when documenting a new problem.
+
+## Working with this repository
+
+Each numbered scenario directory is independent. Read its `README.md` and open `architecture.png` alongside it. Directory numbers preserve the source scenario labels; the topic slug keeps folder names distinct when those labels repeat.
