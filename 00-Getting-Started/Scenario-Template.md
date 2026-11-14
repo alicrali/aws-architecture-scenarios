@@ -1,4 +1,4 @@
-# Scenario <source-number>: <Scenario title>
+# Scenario <scenario-number>: <Scenario title>
 
 > Replace the placeholders, state assumptions, and link to authoritative AWS documentation. Keep the scenario self-contained.
 

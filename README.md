@@ -34,7 +34,7 @@ Scenarios are educational examples, not deployment instructions. Confirm current
 
 ## Scenario organization
 
-Each scenario lives in its own directory and contains a `README.md` and an `architecture.png`. The directory prefix preserves the scenario number in the source document; the topic slug distinguishes scenarios when source numbers repeat.
+Each scenario lives in its own directory and contains a `README.md` and an `architecture.png`. Scenario IDs are unique across the repository, assigned sequentially in category order; the topic slug identifies the scenario.
 
 ## Contributing
 
