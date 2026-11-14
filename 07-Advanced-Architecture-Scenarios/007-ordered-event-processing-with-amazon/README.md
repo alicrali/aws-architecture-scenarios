@@ -49,26 +49,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon SQS FIFO queue:** Holds the messages and guarantees first-in, first-out ordering.
-- **AWS Lambda:** Processes the messages from the queue with no servers to manage.
-- **Event source mapping:** Connects the queue to the function and polls it automatically.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Produce:** The event-producing service sends each event to the SQS FIFO queue.
-- **Step 2 – Queue:** The FIFO queue stores the messages and keeps them in order.
-- **Step 3 – Trigger:** Lambda is configured to process messages from the queue.
-- **Step 4 – Process:** The function handles the messages in the order they were written.
-- **Step 5 – Monitor:** CloudWatch tracks queue depth, errors, and function metrics.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -80,7 +61,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **SNS topic + Lambda subscriber:** SNS standard topics do not guarantee message order, and there is no queue to hold the messages.
 - **SQS standard queue + Lambda:** Standard queues provide best-effort ordering only, and messages can be delivered out of order or more than once.
@@ -88,7 +69,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

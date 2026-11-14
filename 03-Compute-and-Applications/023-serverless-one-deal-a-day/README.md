@@ -50,25 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), with Amazon C
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon S3:** Hosts the static content of the website.
-- **Amazon CloudFront:** Caches the content at the edge for low latency at any scale.
-- **Amazon API Gateway and AWS Lambda:** Serverless backend APIs that scale automatically.
-- **Amazon DynamoDB:** Database with millisecond latency at any scale.
-
-### How the Services Work Together
-
-- **Step 1 – Host:** Use an Amazon S3 bucket to host the website's static content.
-- **Step 2 – Deliver:** Deploy an Amazon CloudFront distribution with the S3 bucket as the origin.
-- **Step 3 – API:** Use Amazon API Gateway and AWS Lambda functions for the backend APIs.
-- **Step 4 – Store:** Store the data in Amazon DynamoDB.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -82,7 +64,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Full website in S3 buckets with CloudFront, orders stored in S3:** S3 cannot run backend logic, and storing orders as objects does not give the database features that order data needs.
 - **EC2 instances in Auto Scaling groups with two ALBs and RDS for MySQL:** The company manages the instances, the scaling and the database capacity, which is high operational overhead, and a relational database is harder to scale for sudden peaks.
@@ -90,7 +72,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

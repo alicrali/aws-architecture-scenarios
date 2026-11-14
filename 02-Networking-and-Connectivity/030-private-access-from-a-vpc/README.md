@@ -51,27 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), inside one VP
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Gateway VPC endpoint for Amazon S3:** Private connection from the VPC to S3, with the necessary permissions for the VPC.
-- **Subnet route table:** Configured to use the gateway VPC endpoint for S3 traffic.
-- **Amazon S3 bucket:** Stores the backup copy of the images.
-- **Amazon EC2 instance with Amazon EBS:** Runs the web application and stores the images.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Create:** Create a gateway VPC endpoint for Amazon S3 in the VPC.
-- **Step 2 – Permit:** Give it the necessary permissions for the VPC.
-- **Step 3 – Route:** Update the subnet route table to use the endpoint.
-- **Step 4 – Upload:** The nightly upload now travels to S3 through the endpoint.
-- **Step 5 – Verify:** Confirm the traffic no longer uses the public endpoint.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -84,7 +64,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Move the S3 bucket inside the VPC:** S3 buckets are regional services and cannot be placed inside a VPC.
 - **S3 access point for the EC2 instance inside the VPC:** An access point simplifies permissions for a bucket, but by itself it does not change the network path, so traffic can still use the public endpoint.
@@ -92,7 +72,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

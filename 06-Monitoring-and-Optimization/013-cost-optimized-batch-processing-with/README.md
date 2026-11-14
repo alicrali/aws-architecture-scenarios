@@ -51,28 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon EC2 On-Demand Instances:** Run the batch jobs without the risk of interruption.
-- **Amazon S3 Standard:** Stores the new data for the 30-day access period.
-- **S3 Lifecycle rule:** Automatically transitions the data and expires it, with no manual work.
-- **Amazon S3 Glacier Deep Archive:** The lowest-cost storage for data that is rarely accessed.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Process:** The batch jobs run on EC2 On-Demand Instances.
-- **Step 2 – Store:** Each job's output is written to S3 Standard.
-- **Step 3 – Access:** The data is read from S3 Standard for 30 days.
-- **Step 4 – Archive:** The lifecycle rule moves the data to S3 Glacier Deep Archive after 30 days.
-- **Step 5 – Expire:** The lifecycle rule deletes the data after 2 years.
-- **Step 6 – Monitor:** CloudWatch tracks instance and bucket metrics.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -87,7 +66,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Spot Instances + Glacier Instant Retrieval after 30 days (A):** Spot Instances can be interrupted, which breaks the requirement that jobs cannot be disrupted, and Glacier Instant Retrieval costs more than Deep Archive.
 - **On-Demand + Glacier Instant Retrieval first, then Deep Archive (B):** Writing straight to Glacier Instant Retrieval is a poor fit for data accessed for 30 days, and the extra tier adds cost.
@@ -95,7 +74,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

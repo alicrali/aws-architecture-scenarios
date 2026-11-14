@@ -51,27 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon S3, Am
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon S3 Intelligent-Tiering:** Optimizes the cost of files with unpredictable access in the first year.
-- **S3 Lifecycle policy:** Moves files to S3 Glacier Flexible Retrieval after 1 year.
-- **Amazon Athena:** Queries the recent files in Amazon S3.
-- **S3 Glacier Flexible Retrieval and S3 Glacier Select:** Low-cost archive and query for the older files.
-
-### How the Services Work Together
-
-- **Step 1 – Store:** Store the individual files in Amazon S3 Intelligent-Tiering.
-- **Step 2 – Archive:** Create an S3 Lifecycle policy that moves the files to S3 Glacier Flexible Retrieval after 1 year.
-- **Step 3 – Query recent files:** Use Amazon Athena to query and retrieve the files that are in Amazon S3.
-- **Step 4 – Query old files:** Use S3 Glacier Select to query and retrieve the files that are in S3 Glacier.
-
-> **Note:** AWS has stopped offering S3 Glacier Select to new customers. The answer follows the exam wording. In a new build, restore the archived files to S3 and query them with Athena.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -85,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Everything in S3 Glacier Instant Retrieval, queried by tags:** It is built for rarely accessed data, so retrieving files randomly for a year costs more than Intelligent-Tiering, and tags are not a query engine.
 - **S3 Standard with metadata in S3, then Glacier Instant Retrieval after 1 year:** S3 Standard costs more than Intelligent-Tiering for random access, Glacier Instant Retrieval is more than the old files need, and searching metadata files by hand adds work.
@@ -93,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

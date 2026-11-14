@@ -51,26 +51,7 @@ The architecture sits in the AWS Cloud, across two Regions (us-east-1 and eu-wes
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **DynamoDB global tables:** Managed multi-Region, multi-active replication.
-- **Tables in multiple Regions:** A replica table in each Region for availability and resilience.
-- **Provisioned capacity mode:** Lower cost than on-demand for a steady and predictable workload.
-- **DynamoDB auto scaling:** Adjusts provisioned capacity as the load changes.
-
-### How the Services Work Together
-
-- **Step 1 – Create:** Create the DynamoDB table in one Region.
-- **Step 2 – Replicate:** Add replica Regions so the table becomes a global table.
-- **Step 3 – Provision:** Use provisioned capacity mode on each replica.
-- **Step 4 – Scale:** Enable auto scaling to follow the load.
-- **Step 5 – Fail over:** If a Region fails, players use the replica in another Region.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -84,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Single Region + on-demand capacity + global tables:** The wording says single Region for the tables while also using global tables, which is contradictory. On-demand capacity also costs more than provisioned capacity with auto scaling for a steady workload.
 - **DAX + single Region + manual Cross-Region Replication:** DAX only speeds up reads, and a single Region is not resilient to a Regional failure. Manual replication adds operational work and risk compared with managed global tables.
@@ -92,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

@@ -52,25 +52,7 @@ The architecture spans the AWS Cloud and two Regions: a primary Region (us-east-
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Application deployed in a second Region:** The required infrastructure (VPC, Application Load Balancer, EC2 instances) is already in place.
-- **Amazon Route 53 active-passive failover:** Health checks detect the failure and redirect traffic.
-- **Amazon Aurora Replica in the second Region:** Keeps a near-current copy of the data for fast promotion.
-
-### How the Services Work Together
-
-- **Step 1 – Deploy:** Deploy the application and its infrastructure in a second Region.
-- **Step 2 – Replicate:** Create an Aurora Replica in the second Region from the primary Aurora database.
-- **Step 3 – Route:** Configure Route 53 failover records, with the primary Region as primary and the secondary Region as secondary.
-- **Step 4 – Monitor:** Add a Route 53 health check on the primary Application Load Balancer.
-- **Step 5 – Fail over:** On failure, Route 53 sends traffic to the secondary Region and the Aurora Replica is promoted.
-
----
-
-## 5. Why We Should Not Think About these Options
+## 4. Why We Should Not Think About these Options
 
 - **Scaled-down deployment + active-active failover:** Active-active sends live traffic to the second Region, which is not sized to handle the load, and the requirement is a passive standby.
 - **Replicate infrastructure + active-active + Aurora restored from the latest snapshot:** Active-active is not needed, and restoring a snapshot is slow and can lose more data than the 30 minutes allowed.
@@ -78,7 +60,7 @@ The architecture uses:
 
 ---
 
-## 6. Takeaways
+## 5. Takeaways
 
 Remember these relationships:
 

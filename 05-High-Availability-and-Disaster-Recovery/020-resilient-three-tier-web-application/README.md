@@ -50,26 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1) with two Avail
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **EC2 Auto Scaling group across multiple Availability Zones:** Keeps the web tier available and replaces failed instances.
-- **Multi-AZ Amazon RDS DB instance:** Keeps a standby in another Availability Zone with automatic failover.
-- **Amazon S3:** Stores the static assets durably.
-- **Amazon CloudFront:** Delivers the static assets from edge locations.
-
-### How the Services Work Together
-
-- **Step 1 – Serve:** Instances in two Availability Zones handle customer requests.
-- **Step 2 – Store:** The application uses the Multi-AZ RDS database.
-- **Step 3 – Replicate:** RDS copies data synchronously to the standby.
-- **Step 4 – Fail over:** If the primary fails, RDS promotes the standby.
-- **Step 5 – Deliver:** CloudFront serves static assets from S3.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -81,7 +62,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Single Availability Zone for EC2 and RDS + S3 versioning:** Everything except S3 sits in one Availability Zone, so a zone failure takes the application down.
 - **EC2 in one Availability Zone + RDS in a second zone + assets served from EC2:** The web tier is still a single point of failure, and a single RDS instance in another zone does not give automatic failover.
@@ -89,7 +70,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

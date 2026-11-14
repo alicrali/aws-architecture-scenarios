@@ -52,27 +52,7 @@ The architecture spans two AWS Regions: a primary Region (us-east-1) and a DR Re
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Second AWS Region:** Holds the DR infrastructure.
-- **ALB and Auto Scaling group in the DR Region:** Pre-built, with desired and maximum capacity set to a minimum value until a failover.
-- **Amazon Aurora global database:** Replicates the database to the DR Region, so it can be promoted quickly.
-- **Amazon Route 53 active-passive failover:** Routes traffic to the DR Region only when the primary fails its health check.
-
-### How the Services Work Together
-
-- **Step 1 – Route:** Route 53 sends users to the primary ALB while it is healthy.
-- **Step 2 – Serve:** The primary Auto Scaling group runs the application against the primary Aurora cluster.
-- **Step 3 – Replicate:** The Aurora global database copies data to the DR Region.
-- **Step 4 – Detect:** Route 53 health checks detect a failure in the primary Region.
-- **Step 5 – Fail over:** Route 53 points users at the DR ALB.
-- **Step 6 – Recover:** The secondary Aurora cluster is promoted and the DR Auto Scaling group is scaled up.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -85,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Active-active across Regions with an Auto Scaling group spanning both (B):** An Auto Scaling group cannot include instances from a second Region, and active-active is more than the requirement asks for.
 - **AWS Backup restore of Aurora + active-active (C):** An Auto Scaling group cannot span Regions, and restoring a database from backup is unlikely to meet the 30-minute recovery time.
@@ -93,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

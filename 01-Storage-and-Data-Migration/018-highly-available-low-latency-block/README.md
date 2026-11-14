@@ -51,26 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), inside one VP
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Two Amazon EC2 instances:** One active and one in standby mode, in different Availability Zones.
-- **Amazon FSx for NetApp ONTAP Multi-AZ:** A managed file system that provides block storage with built-in replication across two Availability Zones.
-- **iSCSI protocol:** Gives the Windows servers block-level access to the storage.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Deploy:** Launch the application on EC2 instances in two Availability Zones.
-- **Step 2 – Create storage:** Create an FSx for NetApp ONTAP Multi-AZ file system.
-- **Step 3 – Connect:** Access the data from the instances with the iSCSI protocol.
-- **Step 4 – Replicate:** FSx replicates the data between the Availability Zones.
-- **Step 5 – Fail over:** On a failure, the standby instance and the standby file server take over.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -84,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Windows Server cluster + FSx for Windows File Server:** FSx for Windows File Server provides file storage over SMB, not block storage, and building a Windows cluster adds more to set up and operate.
 - **Windows Server cluster + EBS gp3 + application-level replication:** An EBS volume exists in only one Availability Zone, so the company must build and maintain its own replication between the volumes, which is a lot of implementation effort.
@@ -92,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

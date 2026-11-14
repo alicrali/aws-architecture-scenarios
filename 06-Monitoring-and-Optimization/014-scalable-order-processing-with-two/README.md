@@ -52,26 +52,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). The Auto Scal
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Two Amazon SQS queues:** One for order collection and one for order fulfillment.
-- **Two EC2 Auto Scaling groups:** One for each stage, polling its own queue.
-- **Scaling on the number of messages:** The size of each queue drives its Auto Scaling group.
-- **Amazon CloudWatch:** Provides the queue metrics for scaling.
-
-### How the Services Work Together
-
-- **Step 1 – Queue:** The application sends each order to the collection queue.
-- **Step 2 – Collect:** The collection instances poll the queue and pass the orders on.
-- **Step 3 – Hand off:** Orders wait in the fulfillment queue.
-- **Step 4 – Fulfill:** The fulfillment instances poll their queue and fulfill the orders.
-- **Step 5 – Scale:** Each group scales on the number of messages in its own queue.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -84,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **CPU monitoring + minimum capacity at peak value:** It keeps peak capacity running all the time, which is costly and does not remove the coupling between the stages. CPU is also a poor signal of queue backlog.
 - **CPU alarm + SNS to create additional Auto Scaling groups:** Creating new Auto Scaling groups on demand is complex and slow, and it does not decouple the stages.
@@ -92,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

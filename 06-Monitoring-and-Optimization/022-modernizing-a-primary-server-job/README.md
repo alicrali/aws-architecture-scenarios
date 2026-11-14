@@ -50,26 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), inside one VP
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon SQS queue:** Replaces the primary server as the place where jobs wait, and keeps the jobs durable.
-- **Amazon EC2 Auto Scaling group:** Runs the compute nodes across Availability Zones and replaces unhealthy ones.
-- **Scaling based on queue size:** Matches the number of nodes to the work waiting.
-- **Amazon CloudWatch:** Provides the queue metric and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Queue:** Send the jobs to the SQS queue.
-- **Step 2 – Compute:** Run the compute nodes as EC2 instances in an Auto Scaling group.
-- **Step 3 – Poll:** The nodes pull jobs from the queue and process them.
-- **Step 4 – Measure:** CloudWatch reports the queue size.
-- **Step 5 – Scale:** Auto Scaling adds or removes nodes based on the queue size.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -81,7 +62,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **SQS with scheduled scaling:** Scheduled scaling follows the clock, not the workload, so it cannot handle variable workloads.
 - **Primary server and nodes in Auto Scaling, CloudTrail as the job destination:** CloudTrail only logs API activity and cannot receive jobs, and the primary server stays a single point of failure.
@@ -89,7 +70,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

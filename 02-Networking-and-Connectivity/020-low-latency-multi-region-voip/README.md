@@ -50,26 +50,7 @@ The architecture spans the AWS global network and two AWS Regions (us-east-1 and
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AWS Global Accelerator:** Routes users to the lowest-latency healthy Region and fails over automatically.
-- **Network Load Balancer:** Handles the UDP traffic in each Region.
-- **Target group:** Linked to the Auto Scaling group.
-- **EC2 Auto Scaling group:** Runs and scales the VoIP instances.
-
-### How the Services Work Together
-
-- **Step 1 – Balance:** Deploy a Network Load Balancer and a target group in each Region.
-- **Step 2 – Register:** Associate the target group with the Auto Scaling group.
-- **Step 3 – Accelerate:** Use each NLB as an AWS Global Accelerator endpoint.
-- **Step 4 – Route:** Global Accelerator sends users to the closest healthy Region.
-- **Step 5 – Fail over:** Health checks move the traffic to another Region when one fails.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -83,7 +64,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **ALB as the Global Accelerator endpoint:** An Application Load Balancer works at Layer 7 and supports HTTP and HTTPS, not UDP.
 - **Route 53 latency record to NLBs, with CloudFront using it as an origin:** CloudFront delivers HTTP and HTTPS content and does not support UDP, so it cannot carry VoIP traffic.
@@ -91,7 +72,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

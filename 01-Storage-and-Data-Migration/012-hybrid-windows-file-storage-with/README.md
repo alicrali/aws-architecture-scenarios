@@ -52,26 +52,7 @@ The architecture spans the on-premises data center and the AWS Cloud, in one Reg
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon FSx for Windows File Server:** Managed Windows file system on AWS that holds the data.
-- **Amazon FSx File Gateway:** On-premises gateway with a local cache for low-latency access to the FSx file system.
-- **AWS Site-to-Site VPN:** Connects the on-premises network to AWS.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Deploy FSx:** Create an Amazon FSx for Windows File Server file system on AWS.
-- **Step 2 – Deploy gateway:** Deploy an Amazon FSx File Gateway on premises.
-- **Step 3 – Move data:** Move the on-premises file data to the FSx file system through the gateway.
-- **Step 4 – Cloud access:** Cloud workloads use FSx for Windows File Server directly.
-- **Step 5 – On-premises access:** On-premises workloads use the FSx File Gateway.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -83,7 +64,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **FSx only, with all workloads reconfigured to AWS:** On-premises users would reach the data across the VPN with higher latency, and it does not give local, low-latency access during the move.
 - **S3 File Gateway used by on-premises and cloud workloads:** S3 File Gateway stores files as objects in S3 and is not the best fit for Windows file shares, and cloud workloads would have to go through an on-premises gateway.
@@ -91,7 +72,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

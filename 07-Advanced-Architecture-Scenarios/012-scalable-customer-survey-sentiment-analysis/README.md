@@ -55,28 +55,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon API Gateway:** Managed endpoint that receives the survey results.
-- **Amazon SQS:** Queue that decouples the website from the processing.
-- **AWS Lambda:** Serverless function that processes the messages.
-- **Amazon Comprehend:** Natural language service for sentiment analysis.
-- **Amazon DynamoDB with TTL:** Stores the results and removes them after 12 months.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Receive:** API Gateway accepts the survey results from the website.
-- **Step 2 – Queue:** API Gateway sends each result to the SQS queue.
-- **Step 3 – Process:** A Lambda function polls the queue.
-- **Step 4 – Analyze:** The function calls Amazon Comprehend for sentiment analysis.
-- **Step 5 – Store:** The function saves the results to DynamoDB with a 365-day TTL.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -91,7 +70,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **API on a single EC2 instance:** It is not the most scalable choice. One instance is a bottleneck and a single point of failure, and it needs capacity management during spikes.
 - **S3 + Lambda + Amazon Rekognition:** Rekognition analyzes images and video, not the sentiment of text, so it cannot do the sentiment analysis.
@@ -99,7 +78,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

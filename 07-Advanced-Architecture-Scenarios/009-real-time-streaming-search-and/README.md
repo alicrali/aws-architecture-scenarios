@@ -49,27 +49,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon Kinesis Data Streams:** Ingests and processes streaming data in real time from many producers.
-- **Amazon OpenSearch Service:** Stores, indexes, and searches the data with near real-time updates.
-- **Amazon QuickSight:** Builds visualizations and dashboards.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Produce:** The producers send streaming records to Kinesis Data Streams.
-- **Step 2 – Ingest:** Kinesis Data Streams ingests and processes the records in real time.
-- **Step 3 – Index:** The data is delivered to Amazon OpenSearch Service and indexed.
-- **Step 4 – Search:** Users search the data in OpenSearch Service with real-time updates.
-- **Step 5 – Visualize:** QuickSight creates the visualizations from the data.
-- **Step 6 – Monitor:** CloudWatch tracks stream throughput, errors, and domain health.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -82,7 +62,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **EC2 + S3 + Athena + Managed Grafana (A):** EC2 means managing the ingestion servers, and Athena queries data in S3, so it is not a real-time search engine.
 - **EMR + Redshift + Redshift Spectrum + QuickSight (B):** EMR and Redshift are batch and data-warehouse oriented, with more to manage, and are not built for real-time search.
@@ -90,7 +70,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

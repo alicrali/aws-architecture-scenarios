@@ -47,28 +47,7 @@ A company is building a new dynamic ordering website.
 
 ---
 
-## 4. Recommended AWS Solution
-
-**Option A is the intended correct answer.**
-
-The architecture uses:
-
-- **Amazon S3:** Hosts static content with no servers to manage.
-- **Amazon API Gateway:** Managed front door for dynamic requests.
-- **AWS Lambda:** Serverless compute that scales automatically.
-- **Amazon DynamoDB (on-demand):** Scales reads and writes instantly with no capacity planning.
-- **Amazon CloudFront:** Global caching, low latency and HTTPS delivery.
-
-### How the Services Work Together
-
-- **Step 1 – Request:** The user opens the site and CloudFront receives the request.
-- **Step 2 – Static content:** CloudFront returns cached or S3-hosted static files.
-- **Step 3 – Dynamic call:** The browser calls the API through API Gateway.
-- **Step 4 – Compute:** API Gateway triggers Lambda, which runs in multiple AZs.
-- **Step 5 – Data:** Lambda reads and writes DynamoDB, which scales on demand.
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -82,7 +61,7 @@ The architecture uses:
 
 ---
 
-## 6. Takeaways
+## 5. Takeaways
 
 Remember these relationships:
 

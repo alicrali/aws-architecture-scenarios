@@ -53,26 +53,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). The ECS clust
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon ECS with AWS Fargate:** Runs the video processing microservices without servers to manage.
-- **Amazon Aurora:** Stores the video metadata in a scalable relational database.
-- **Amazon S3 Intelligent-Tiering:** Stores the video content and moves objects between access tiers automatically to save cost.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Store:** Videos land in Amazon S3 with Intelligent-Tiering.
-- **Step 2 – Process:** Fargate tasks in an ECS cluster read and process the videos.
-- **Step 3 – Record:** The tasks save the metadata in Amazon Aurora.
-- **Step 4 – Scale:** ECS runs as many tasks as the demand needs.
-- **Step 5 – Save:** Intelligent-Tiering lowers the storage cost of videos that are accessed less.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -86,7 +67,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **AWS Lambda functions:** A Lambda function can run for at most 15 minutes, and the processing can take up to 20 minutes, so it cannot meet the requirement.
 - **EC2 Auto Scaling group + ALB + SQS + S3 Standard:** It can work, but it needs more servers to manage and patch, and S3 Standard costs more than Intelligent-Tiering for content with changing access patterns. The ALB is also not needed for background processing.
@@ -94,7 +75,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

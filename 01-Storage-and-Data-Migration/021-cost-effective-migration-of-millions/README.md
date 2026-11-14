@@ -50,27 +50,7 @@ The architecture spans the on-premises environment and the AWS Cloud, in one Reg
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Archive tool:** Combines the many small files into large objects to avoid per-object costs.
-- **AWS DataSync:** Moves the objects from on premises to Amazon S3.
-- **S3 Glacier Instant Retrieval:** Stores the objects for the first year at low cost with immediate access.
-- **S3 Lifecycle configuration:** Moves the objects to Glacier Deep Archive after 1 year.
-- **S3 Glacier Deep Archive:** Holds the objects for the 7-year retention period at the lowest cost.
-
-### How the Services Work Together
-
-- **Step 1 – Group:** The archive tool turns millions of small files into large objects.
-- **Step 2 – Migrate:** DataSync copies the objects to S3.
-- **Step 3 – Store:** The objects sit in Glacier Instant Retrieval for year 1.
-- **Step 4 – Transition:** The lifecycle rule moves them to Glacier Deep Archive after 1 year.
-- **Step 5 – Retain:** The objects are kept for 7 years.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -83,7 +63,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Group files + S3 Standard-IA, then Glacier Instant Retrieval after 1 year:** Standard-IA costs more than Glacier Instant Retrieval for data accessed once or twice a year, and Glacier Instant Retrieval costs more than Deep Archive for 7 years of archiving.
 - **No grouping + Glacier Instant Retrieval, then Glacier Flexible Retrieval:** Millions of 10 KB objects are billed with per-object overhead and minimum object size charges, and Flexible Retrieval costs more than Deep Archive for long-term retention.
@@ -91,7 +71,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

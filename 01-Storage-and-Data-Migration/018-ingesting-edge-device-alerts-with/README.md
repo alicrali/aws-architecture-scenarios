@@ -51,26 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon Kinesi
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon Kinesis Data Firehose:** Managed ingestion that scales automatically and delivers to S3.
-- **Amazon S3:** Durable storage for the alerts that are less than 14 days old.
-- **S3 Lifecycle configuration:** Moves older data to the archive automatically.
-- **Amazon S3 Glacier:** Low-cost archive for data older than 14 days.
-
-### How the Services Work Together
-
-- **Step 1 – Ingest:** Create an Amazon Kinesis Data Firehose delivery stream to ingest the alerts.
-- **Step 2 – Deliver:** Configure the stream to deliver the alerts to an Amazon S3 bucket.
-- **Step 3 – Archive:** Set up an S3 Lifecycle configuration to transition the data to Amazon S3 Glacier after 14 days.
-
-> **Note:** AWS has renamed Amazon Kinesis Data Firehose to Amazon Data Firehose. It works the same way, and the exam answer still uses the old name.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -84,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **EC2 instances behind an Elastic Load Balancer, script stores alerts in S3:** The company would have to manage and patch the instances and the script, which goes against the requirement of not managing infrastructure.
 - **Firehose to Amazon OpenSearch Service with manual snapshots:** An OpenSearch cluster costs more to run, needs sizing and management, and the snapshots and deletions are manual work.
@@ -92,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

@@ -51,25 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AWS Transit Gateway:** The central hub that connects all the VPCs.
-- **VPC attachments:** One attachment per VPC, including the shared services VPC.
-- **VPC route table entries:** Send traffic for other VPCs to the transit gateway.
-
-### How the Services Work Together
-
-- **Step 1 – Deploy:** Create the transit gateway.
-- **Step 2 – Attach:** Attach every application VPC and the shared services VPC.
-- **Step 3 – Route:** Add routes in the VPC subnets that point to the transit gateway.
-- **Step 4 – Communicate:** Any attached VPC can reach any other attached VPC.
-- **Step 5 – Grow:** Repeat the attach and route steps for each new application.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -81,7 +63,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Software VPN tunnels between VPCs:** Each tunnel must be built, monitored, and maintained, which creates heavy administrative work as the number of VPCs grows.
 - **VPC peering:** Peering is one-to-one and not transitive, so letting all applications talk to each other needs a full mesh. With more than 100 VPCs, that means thousands of peering connections and routes.
@@ -89,7 +71,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

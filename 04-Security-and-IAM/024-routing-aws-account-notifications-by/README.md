@@ -49,27 +49,7 @@ The company email system sits outside AWS. The accounts sit in AWS, in an organi
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Root user email aliases:** A unique address for each account that delivers to a centralized mailbox.
-- **Centralized mailbox:** A company-managed inbox that receives root user email for all accounts.
-- **Alternate contacts:** Billing, security, and operations contacts configured on each account.
-- **Business-managed distribution lists:** One for each category, so the right team receives each notification.
-- **AWS Organizations:** Provides the multi-account structure.
-
-### How the Services Work Together
-
-- **Step 1 – Alias:** Each account's root user email is a unique alias.
-- **Step 2 – Centralize:** All aliases deliver to one company-managed mailbox.
-- **Step 3 – Assign:** Each account's alternate contacts point to the billing, security, and operations distribution lists.
-- **Step 4 – Notify:** AWS routes each notification by category to the matching contact.
-- **Step 5 – Respond:** The right team receives the message and acts on it.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service or Feature | Main Responsibility |
 |---|---|
@@ -81,7 +61,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **A single email address for every account, with all owners reading it (A):** Every AWS account needs its own unique root user email address, and giving all owners access to one shared mailbox widens access to root user messages.
 - **A different distribution list of administrators for each business unit (B):** Many administrators can read root user email, which widens access to sensitive account recovery messages.
@@ -89,7 +69,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

@@ -53,26 +53,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon S3, AW
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon S3:** Stores the JSON documents and emits an event for every new object.
-- **AWS Lambda:** Runs the Python code once per document and scales automatically.
-- **Amazon Aurora:** Managed, highly available SQL database for the results.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Store:** Place the JSON documents in an Amazon S3 bucket.
-- **Step 2 – Trigger:** Configure an S3 event notification to invoke the Lambda function when a document arrives.
-- **Step 3 – Process:** The Lambda function runs the Python code to process the document.
-- **Step 4 – Save:** Lambda stores the results in the Amazon Aurora DB cluster.
-- **Step 5 – Monitor:** Use CloudWatch to watch invocations, errors and duration.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -87,7 +68,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **S3 + multiple EC2 instances + Aurora:** EC2 instances must be patched, scaled and kept highly available by the company, which is high operational overhead.
 - **EBS Multi-Attach + EC2 + RDS DB instance:** EBS Multi-Attach is limited to one Availability Zone and needs a cluster-aware file system, and a single RDS instance is not highly available.
@@ -95,7 +76,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

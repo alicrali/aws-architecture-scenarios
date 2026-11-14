@@ -51,27 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), with the EKS 
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon EKS cluster on EC2:** Runs the UI and data services Pods.
-- **Two Kubernetes service accounts:** One for the UI and one for the data services.
-- **Two IAM roles:** Each service account assumes its own role.
-- **AmazonDynamoDBFullAccess policy:** Attached to the role of the UI service account.
-- **AmazonS3FullAccess policy:** Attached to the role of the data services service account.
-
-### How the Services Work Together
-
-- **Step 1 – Create:** Create separate Kubernetes service accounts for the UI and the data services.
-- **Step 2 – Map:** Associate each service account with its own IAM role.
-- **Step 3 – Attach:** Attach the DynamoDB policy to the UI role and the S3 policy to the data services role.
-- **Step 4 – Run:** Run each group of Pods with its service account.
-- **Step 5 – Access:** Each group of Pods reaches only its own AWS service.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -85,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Both policies on the EC2 instance profile + RBAC:** Every Pod on the node inherits both S3 and DynamoDB permissions. Kubernetes RBAC controls access to the Kubernetes API, not to AWS services.
 - **IAM policies attached directly to Pods:** IAM policies attach to IAM identities such as roles, not to Pods.
@@ -93,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

@@ -52,28 +52,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon ECS with AWS Fargate:** Runs the containerized, modular services with no servers to manage.
-- **Application Load Balancer:** Distributes web traffic across the services.
-- **Amazon RDS Multi-AZ:** Stores structured product data and keeps the existing schemas, with a standby for availability.
-- **Amazon S3:** Stores product images with virtually unlimited scale.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Request:** Customers send requests to the Application Load Balancer.
-- **Step 2 – Route:** The load balancer sends traffic to the Fargate tasks.
-- **Step 3 – Process:** The containerized services run the application logic.
-- **Step 4 – Store data:** Product data goes to Amazon RDS Multi-AZ.
-- **Step 5 – Store images:** Product images go to Amazon S3.
-- **Step 6 – Monitor:** CloudWatch tracks service, database, and storage metrics.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -88,7 +67,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **EC2 Auto Scaling + RDS for data and images (A):** EC2 instances must be managed, and RDS is not the right place to store images.
 - **Lambda + DynamoDB + SNS (B):** Running the existing monolith in Lambda is not a fit, and DynamoDB does not maintain the structured database schemas.
@@ -96,7 +75,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

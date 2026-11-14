@@ -51,26 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon API Gateway:** Fully managed entry point for the RESTful requests.
-- **AWS Lambda:** Runs the application layer with no servers to manage and scales automatically.
-- **Amazon SQS:** Sits between the services so an overloaded tier no longer drops transactions.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Receive:** API Gateway accepts the RESTful request.
-- **Step 2 – Process:** A Lambda function handles the transaction.
-- **Step 3 – Buffer:** The function places the next step in an SQS queue.
-- **Step 4 – Consume:** Another Lambda function reads the queue as capacity allows.
-- **Step 5 – Monitor:** CloudWatch tracks errors, throttles, and queue depth.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -83,7 +64,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Larger EC2 instances sized to peak:** Still tightly coupled and over-provisioned, and an overloaded tier can still drop transactions. It does not modernize the application.
 - **SNS between EC2 servers, scaling on the SNS queue length:** SNS is not a queue, so it has no queue length to monitor, and the servers must still be managed.
@@ -91,7 +72,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

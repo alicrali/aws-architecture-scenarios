@@ -49,25 +49,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). The RDS datab
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon RDS event notification:** Signals the event from the database.
-- **Amazon SNS topic:** Publishes the message to all subscribers (fan-out).
-- **Amazon SQS queues:** One queue per target, so each target receives its own copy and can process it independently.
-- **AWS Lambda:** Reads from each queue and updates the target systems.
-
-### How the Services Work Together
-
-- **Step 1 – Subscribe:** Subscribe to an RDS event notification that publishes to an Amazon SNS topic.
-- **Step 2 – Fan out:** Subscribe one Amazon SQS queue per target system to the SNS topic.
-- **Step 3 – Buffer:** Each queue holds its copy of the message until it is processed.
-- **Step 4 – Process:** A Lambda function per queue updates its target system.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -80,7 +62,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Lambda triggered by the RDS update + one SQS queue:** A single queue delivers each message to only one consumer, so it cannot send the same data to multiple targets.
 - **Lambda triggered by the RDS update + one SQS FIFO queue:** Same problem with one queue, and FIFO ordering is not a requirement.
@@ -88,7 +70,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

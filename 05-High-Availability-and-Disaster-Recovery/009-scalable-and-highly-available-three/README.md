@@ -53,26 +53,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), inside one VP
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Load-balanced Multi-AZ Elastic Beanstalk environments:** Host the front-end layer and the application layer with Auto Scaling, each behind its own load balancer.
-- **Amazon RDS Multi-AZ DB instance:** A managed MySQL database with automatic failover.
-- **Amazon S3:** Stores and serves users' images.
-
-### How the Services Work Together
-
-- **Step 1 – Deploy:** Deploy the front-end and application layers as separate load-balanced, Multi-AZ Elastic Beanstalk environments.
-- **Step 2 – Balance:** Each layer sits behind its own load balancer, one in front of the front-end layer and one between the front-end and application layers.
-- **Step 3 – Scale:** Elastic Beanstalk uses Auto Scaling to add and remove EC2 instances in each layer.
-- **Step 4 – Migrate:** Move the MySQL database from the EC2 instance to an Amazon RDS Multi-AZ DB instance.
-- **Step 5 – Store:** Store and serve the images from Amazon S3.
-- **Step 6 – Fail over:** If the primary database fails, Amazon RDS promotes the standby.
-
----
-
-## 5. Why We Should Not Think About these Options
+## 4. Why We Should Not Think About these Options
 
 - **S3 front end + Lambda + DynamoDB:** DynamoDB is a NoSQL database, so moving from MySQL to DynamoDB and rewriting the layers as Lambda functions is a large change to the application.
 - **Beanstalk + RDS with multiple read replicas serving the images:** Read replicas improve read scale, not high availability, and a database is not the right place to serve images.
@@ -80,7 +61,7 @@ The architecture uses:
 
 ---
 
-## 6. Takeaways
+## 5. Takeaways
 
 Remember these relationships:
 

@@ -49,27 +49,7 @@ The architecture spans the on-premises network and the AWS Cloud. AWS SSO is ena
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AWS Organizations:** Central management of the accounts.
-- **AWS Single Sign-On (AWS SSO):** Single sign-on across all the accounts.
-- **AWS Directory Service for Microsoft Active Directory:** AWS-managed directory that connects AWS SSO to the on-premises directory.
-- **Two-way forest trust:** Link between the AWS-managed directory and the on-premises Active Directory.
-
-### How the Services Work Together
-
-- **Step 1 – Enable:** Enable AWS SSO from the AWS SSO console.
-- **Step 2 – Connect:** Create a two-way forest trust between the on-premises Active Directory and AWS Directory Service for Microsoft Active Directory.
-- **Step 3 – Choose the source:** Use the directory as the identity source of AWS SSO.
-- **Step 4 – Assign:** Give the Active Directory groups access to the accounts.
-
-> **Note:** AWS Single Sign-On has been renamed AWS IAM Identity Center. It works the same way, and the exam answer still uses the old name.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -82,7 +62,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **One-way forest or domain trust with AWS SSO:** AWS SSO needs a two-way trust to work with the on-premises directory, so a one-way trust does not meet the requirement.
 - **AWS Directory Service with a two-way trust, without AWS SSO:** The trust connects the directories but gives no single sign-on across the AWS accounts, because AWS SSO is not enabled.
@@ -90,7 +70,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

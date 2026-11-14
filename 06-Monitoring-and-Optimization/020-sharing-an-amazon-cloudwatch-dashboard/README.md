@@ -49,25 +49,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon CloudWatch dashboard:** Displays the application metrics.
-- **CloudWatch dashboard sharing:** Lets the company share a dashboard with a person by email address, with no AWS account needed.
-- **Shareable link:** Gives the product manager repeat access to that one dashboard.
-
-### How the Services Work Together
-
-- **Step 1 – Publish:** The application sends metrics to CloudWatch.
-- **Step 2 – Display:** The metrics appear on the CloudWatch dashboard.
-- **Step 3 – Share:** Share the dashboard from the CloudWatch console with the product manager's email address.
-- **Step 4 – Link:** Complete the sharing steps and provide the shareable link.
-- **Step 5 – View:** The product manager opens the link to view the dashboard.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -79,7 +61,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **IAM user with CloudWatchReadOnlyAccess and shared credentials:** Creates an AWS identity just for viewing, and the policy gives read access to all of CloudWatch, not just one dashboard, so it breaks least privilege.
 - **IAM user for employees with ViewOnlyAccess and shared credentials:** Grants even broader read access, and sharing a login among people is poor security.
@@ -87,7 +69,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

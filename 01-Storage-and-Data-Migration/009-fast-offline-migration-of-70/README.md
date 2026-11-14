@@ -52,26 +52,7 @@ The architecture spans the company's data center and the AWS Cloud, in one Regio
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AWS Snowball Edge:** A physical device that carries the data to AWS.
-- **Snowball Edge client:** Software that transfers the files from the NAS to the device.
-- **Amazon S3:** The destination bucket for the video files.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Order:** Create a Snowball Edge job for the S3 bucket.
-- **Step 2 – Receive:** Receive the Snowball Edge device on premises.
-- **Step 3 – Copy:** Use the Snowball Edge client to transfer the data to the device.
-- **Step 4 – Ship:** Return the device so that AWS can import the data.
-- **Step 5 – Import:** AWS loads the data into Amazon S3.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -84,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **AWS CLI copy to S3:** It sends all 70 TB over the network, which takes a long time and uses a lot of bandwidth.
 - **S3 File Gateway with a public service endpoint:** It also sends all the data over the internet connection, so it is slow and uses a lot of bandwidth.
@@ -92,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

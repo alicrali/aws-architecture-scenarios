@@ -50,26 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon S3:** Hosts the static website.
-- **Amazon API Gateway:** Provides the endpoint for the contact form.
-- **AWS Lambda (form):** Returns the dynamic contact form.
-- **AWS Lambda (submission):** Handles the submitted form and publishes to SNS.
-- **Amazon SNS:** Sends the email notification to the company.
-
-### How the Services Work Together
-
-- **Step 1 – Host:** S3 serves the static pages.
-- **Step 2 – Load:** API Gateway and Lambda return the contact form.
-- **Step 3 – Submit:** The form data goes through API Gateway to a second Lambda function.
-- **Step 4 – Notify:** The function publishes to SNS, which emails the company.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -82,7 +63,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **ECS + SES with a third-party email provider:** Containers run all month for fewer than 100 visits, and connecting SES to a third-party provider adds cost and complexity.
 - **AWS Amplify Hosting + server-side scripting + SQS:** SQS holds messages for applications to read and does not deliver an email to the company, and moving the whole site adds work.
@@ -90,7 +71,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

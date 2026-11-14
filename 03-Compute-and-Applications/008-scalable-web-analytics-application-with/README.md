@@ -52,28 +52,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), inside one VP
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon Aurora MySQL:** Moves the database off the web instance into a managed, scalable service.
-- **AMI and launch template:** Capture the web application so every new instance is identical.
-- **Amazon EC2 Auto Scaling group:** Adds and removes web instances automatically.
-- **Spot Instances:** The launch template requests Spot capacity to cut compute cost.
-- **Application Load Balancer:** Spreads traffic across the instances.
-- **Amazon CloudWatch:** Monitoring and scaling metrics.
-
-### How the Services Work Together
-
-- **Step 1 – Migrate:** Move the MySQL database to Amazon Aurora MySQL.
-- **Step 2 – Image:** Create an AMI of the web application.
-- **Step 3 – Template:** Create a launch template that uses the AMI and Spot.
-- **Step 4 – Scale:** Create an Auto Scaling group from the launch template.
-- **Step 5 – Balance:** Attach an Application Load Balancer to the Auto Scaling group.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -87,7 +66,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **RDS + second On-Demand instance + ALB:** Only two fixed instances, so it does not scale seamlessly, and On-Demand costs more than Spot.
 - **RDS + second On-Demand instance + Route 53 weighted routing:** Fixed capacity with no automatic scaling, and weighted DNS is not a true load balancer.
@@ -95,7 +74,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

@@ -49,26 +49,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Application Load Balancer:** Distributes web traffic across the instances.
-- **EC2 Auto Scaling groups:** Receive and process orders and scale with demand.
-- **Amazon SQS:** Stores unprocessed orders durably so none are lost.
-- **Amazon RDS Multi-AZ:** Stores processed orders with a standby in another Availability Zone.
-
-### How the Services Work Together
-
-- **Step 1 – Receive:** The ALB sends orders to the receiving instances.
-- **Step 2 – Queue:** Each order is stored in SQS until it is processed.
-- **Step 3 – Process:** The processing instances take orders from the queue.
-- **Step 4 – Store:** Processed orders are saved in Multi-AZ RDS.
-- **Step 5 – Scale:** Auto Scaling matches capacity to traffic and queue size.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -82,7 +63,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **NAT gateway + EC2 Auto Scaling to store orders + Lambda:** A NAT gateway provides outbound internet access and does not manage incoming web traffic, and storing orders on Auto Scaling instances risks losing them when instances are replaced.
 - **NLB + ALB + Redshift Multi-AZ:** Chaining two load balancers adds complexity for no benefit, and Redshift is a data warehouse for analytics, not a transactional order store.
@@ -90,7 +71,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

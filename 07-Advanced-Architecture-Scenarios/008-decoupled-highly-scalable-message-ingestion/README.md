@@ -50,26 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon SNS topic:** Receives each message once and distributes it to every subscriber.
-- **Multiple Amazon SQS queues:** One queue per consumer, subscribed to the topic.
-- **Consumer applications and microservices:** Read and process messages from their own queue.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Publish:** The ingestion application publishes messages to the SNS topic.
-- **Step 2 – Subscribe:** Each consumer's SQS queue is subscribed to the topic.
-- **Step 3 – Fan out:** SNS delivers a copy of every message to every queue.
-- **Step 4 – Buffer:** Each queue stores messages until its consumer is ready.
-- **Step 5 – Consume:** Each consumer polls its queue and processes the messages independently.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -83,7 +64,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Persist messages to Kinesis Data Analytics:** It is a service for analyzing streaming data with SQL or Apache Flink, not a place to persist messages for consumers to read.
 - **Ingestion application on EC2 Auto Scaling based on CPU:** It scales the producer only. The consumers stay tightly coupled to the application, and CPU scaling reacts too slowly to sudden spikes.
@@ -91,7 +72,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

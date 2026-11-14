@@ -50,27 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), inside one VP
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Two Amazon EC2 instances:** One per Availability Zone in the same Region and VPC.
-- **Database cluster:** Detects failure and promotes the standby automatically.
-- **Database replication:** Keeps the standby data current.
-- **Amazon EBS:** One block storage volume attached to each instance.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Deploy:** Launch two EC2 instances in different Availability Zones of one VPC in one Region.
-- **Step 2 – Install:** Install the database engine on both instances, each with its own EBS volume.
-- **Step 3 – Cluster:** Configure the instances as a cluster with a primary and a standby.
-- **Step 4 – Replicate:** Set up database replication from the primary to the standby.
-- **Step 5 – Fail over:** On a disruptive event, the cluster promotes the standby automatically.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -84,7 +64,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Single instance + AMI backup + CloudFormation:** Single point of failure, and rebuilding is manual and slow, so it is recovery, not automatic failover.
 - **Two instances in different Regions:** More than the requirement needs, and cross-Region failover adds latency and complexity.
@@ -92,7 +72,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

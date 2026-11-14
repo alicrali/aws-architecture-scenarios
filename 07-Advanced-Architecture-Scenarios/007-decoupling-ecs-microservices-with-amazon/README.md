@@ -52,26 +52,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). The ECS servi
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon ECS (producers):** Microservice that sends data to the queue.
-- **Amazon SQS queue:** Decouples producers from consumers and stores messages until they are processed.
-- **Amazon ECS (consumers):** Microservice that polls the queue and processes the data.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Create:** Create an Amazon SQS standard queue.
-- **Step 2 – Produce:** Add code to the data producers to send data to the queue.
-- **Step 3 – Consume:** Add code to the data consumers to poll the queue and process the data.
-- **Step 4 – Scale:** Increase or decrease the number of consumer tasks based on the queue depth.
-- **Step 5 – Monitor:** Use CloudWatch to watch the queue and alert on a growing backlog.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -85,7 +66,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Amazon SNS topic:** SNS pushes every message to all subscribers (fan-out) and does not hold messages for consumers to pull, so it does not distribute work between consumers.
 - **AWS Lambda function to pass messages:** Producers call the function directly, so the services stay tightly coupled, and Lambda is not a message store or a queue.
@@ -93,7 +74,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

@@ -50,27 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon SQS FIFO queue:** Stores and forwards form data with exactly-once processing and no lost messages.
-- **Web application server tier:** Accepts the forms and sends them to the queue.
-- **Worker tier:** Polls the queue and processes the forms.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Submit:** The user submits a registration form to the web tier.
-- **Step 2 – Queue:** The web tier sends the form data to the SQS FIFO queue.
-- **Step 3 – Store:** The queue holds the message durably and removes duplicates.
-- **Step 4 – Process:** A worker receives the message and processes the form.
-- **Step 5 – Delete:** The worker deletes the message once processing succeeds.
-- **Step 6 – Monitor:** CloudWatch tracks queue depth and tier metrics.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -82,7 +62,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **API Gateway HTTP API (B):** It is a request/response front door and does not store messages, so data can be lost if the worker is unavailable.
 - **SQS standard queue (C):** Standard queues deliver at least once, so a form can be delivered and processed more than once.
@@ -90,7 +70,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

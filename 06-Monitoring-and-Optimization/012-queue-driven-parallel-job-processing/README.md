@@ -51,26 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon SQS queue:** Holds the jobs durably and decouples the producer from the workers.
-- **Amazon EC2 Auto Scaling group:** Launches instances from the launch template and adjusts their number.
-- **Scaling policy on queue size:** Adds instances when jobs pile up and removes them when the queue drains.
-- **Amazon CloudWatch:** Provides the queue metrics that drive scaling, plus monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Submit:** Jobs are sent to the SQS queue.
-- **Step 2 – Store:** The queue keeps the jobs durably until a worker handles them.
-- **Step 3 – Process:** Instances in the Auto Scaling group poll the queue and process jobs in parallel.
-- **Step 4 – Measure:** CloudWatch reports the number of items in the queue.
-- **Step 5 – Scale:** The scaling policy adds or removes EC2 instances based on the queue size.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -81,7 +62,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **SNS + scaling on CPU (A):** SNS does not durably hold job items for workers, and CPU usage does not reflect how many jobs are waiting.
 - **SQS + scaling on network usage (B):** The queue is correct, but network usage does not reflect the number of jobs waiting.
@@ -89,7 +70,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

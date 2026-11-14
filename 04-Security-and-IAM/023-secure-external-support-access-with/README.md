@@ -50,25 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), across the ac
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AWS IAM Identity Center:** Centralized sign-in and console access for the external engineers, with temporary credentials.
-- **AWS Systems Manager Session Manager:** Operating system access to the instances without SSH.
-- **SSM Agent and an instance profile:** Let each instance connect to Systems Manager.
-- **Permissions for the engineers:** Assigned centrally to control what each engineer can reach.
-
-### How the Services Work Together
-
-- **Step 1 – Sign in:** Engineers authenticate through IAM Identity Center.
-- **Step 2 – Authorize:** Permission sets define their console and session access.
-- **Step 3 – Connect:** Session Manager opens a session to the target instance.
-- **Step 4 – Reach:** The SSM Agent on the private instance accepts the session over its outbound connection.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -81,7 +63,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Session Manager + local IAM users in each account:** Local IAM users mean separate long-lived credentials in every account, which is harder to manage and less secure than centralized sign-in with temporary credentials. Session Manager also does not provide console credentials.
 - **SSH security groups + local IAM users + SSH key pairs:** SSH ports are exposed to external IP ranges, key pairs must be distributed and protected, and local IAM users add long-lived credentials.
@@ -89,7 +71,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

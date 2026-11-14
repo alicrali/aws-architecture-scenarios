@@ -52,26 +52,7 @@ The architecture spans the company's data center and the AWS Cloud, in one Regio
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AD Connector:** A proxy that connects AWS to the existing on-premises Active Directory, with no data stored in AWS.
-- **AWS IAM Identity Center:** Central single sign-on for all AWS accounts in the organization.
-- **Permission sets:** Define what each Active Directory group can do in each account.
-- **AWS Organizations:** Groups the project accounts so IAM Identity Center can manage them in one place.
-
-### How the Services Work Together
-
-- **Step 1 – Connect:** Create an AD Connector that points to the on-premises Active Directory.
-- **Step 2 – Integrate:** Use AD Connector as the identity source of IAM Identity Center.
-- **Step 3 – Define:** Create permission sets for the roles developers need.
-- **Step 4 – Assign:** Assign Active Directory groups to accounts with permission sets.
-- **Step 5 – Sign in:** Developers use single sign-on with their corporate credentials.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -85,7 +66,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **AWS Managed Microsoft AD + trust + IAM roles:** It works, but the company must build and operate a directory in AWS, set up the trust, and manage IAM roles in every account, so the overhead is higher.
 - **IAM user for each developer:** Users and permissions are managed manually in every account, which does not scale and is not centralized.
@@ -93,7 +74,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

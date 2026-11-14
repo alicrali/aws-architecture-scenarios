@@ -51,24 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1) with two Avail
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon Machine Image (AMI):** Captures each application server so identical instances can be launched with no code changes.
-- **Two EC2 instances in separate Availability Zones:** Remove the single point of failure.
-- **Network Load Balancer:** Distributes traffic across the instances and checks their health.
-
-### How the Services Work Together
-
-- **Step 1 – Capture:** Create an AMI of the application instance.
-- **Step 2 – Launch:** Start one instance per Availability Zone from the AMI.
-- **Step 3 – Balance:** The Network Load Balancer sends traffic to both instances.
-- **Step 4 – Fail over:** Traffic moves to the healthy instance when one fails.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -80,7 +63,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Auto Scaling group with minimum one and maximum one + ALB:** The application still runs on one instance, so there is downtime while a failed instance is replaced, and an ALB only handles HTTP and HTTPS traffic, which may not suit legacy applications.
 - **AWS Backup hourly backups + restore process:** Restoring from a backup takes time and can lose up to an hour of data, so the applications are not fault tolerant.
@@ -88,7 +71,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

@@ -50,26 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1), inside one VP
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon Aurora with a read replica in another Availability Zone:** A managed database that survives the loss of an Availability Zone.
-- **AMI from the original EC2 instance:** A template for launching identical web servers.
-- **Application Load Balancer in two Availability Zones:** Spreads traffic across healthy web servers.
-- **Auto Scaling group across two Availability Zones:** Launches instances from the AMI and scales with demand.
-
-### How the Services Work Together
-
-- **Step 1 – Move the database:** Migrate the database from the EC2 instance to Amazon Aurora.
-- **Step 2 – Add a replica:** Create an Aurora Replica in a second Availability Zone.
-- **Step 3 – Create the image:** Create an AMI from the original EC2 instance.
-- **Step 4 – Balance:** Configure an Application Load Balancer in two Availability Zones.
-- **Step 5 – Scale:** Attach an Auto Scaling group that uses the AMI across the two Availability Zones.
-
----
-
-## 5. Why We Should Not Think About these Options
+## 4. Why We Should Not Think About these Options
 
 - **Amazon RDS + manually launched second instance in the same Availability Zone:** Everything stays in one Availability Zone, a manually launched instance does not scale automatically, and the Application Load Balancer is in one zone.
 - **Aurora with a replica in the same Availability Zone + manual instance:** The replica and the web servers share one Availability Zone, so one zone failure takes the site down, and there is no Auto Scaling.
@@ -77,7 +58,7 @@ The architecture uses:
 
 ---
 
-## 6. Takeaways
+## 5. Takeaways
 
 Remember these relationships:
 

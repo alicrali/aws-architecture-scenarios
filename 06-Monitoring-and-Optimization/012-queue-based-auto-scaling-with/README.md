@@ -52,26 +52,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). The processor
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon SQS queue:** Holds the jobs durably and decouples producers from processors.
-- **AMI and launch template:** Define identical, stateless processor instances.
-- **EC2 Auto Scaling group:** Adds and removes instances across Availability Zones.
-- **Amazon CloudWatch:** Provides the queue-depth metric for the scaling policy.
-
-### How the Services Work Together
-
-- **Step 1 – Queue:** Create an Amazon SQS queue to hold the jobs.
-- **Step 2 – Image:** Create an AMI of the processor application.
-- **Step 3 – Template:** Create a launch template that uses the AMI.
-- **Step 4 – Scale:** Create an Auto Scaling group from the launch template.
-- **Step 5 – Policy:** Set the scaling policy to follow the number of items in the SQS queue.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -86,7 +67,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **SNS topic + launch configuration + CPU usage:** SNS does not hold jobs for consumers to pull, launch configurations are the older approach, and CPU usage does not reflect the number of waiting jobs.
 - **SQS queue + launch configuration + network usage:** The queue is right, but network usage is not a measure of the jobs waiting, and launch configurations are the older approach.
@@ -94,7 +75,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

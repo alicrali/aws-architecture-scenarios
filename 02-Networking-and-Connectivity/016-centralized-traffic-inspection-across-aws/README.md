@@ -50,26 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Gateway Load Balancer:** Deployed in the networking account to send traffic to the security appliance.
-- **Security appliance:** Inspects the traffic, running behind the GWLB.
-- **GWLB endpoints:** Created in the application accounts to send traffic to the GWLB.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Route:** An application's traffic is routed to the GWLB endpoint in its account.
-- **Step 2 – Connect:** The endpoint sends the traffic privately to the GWLB in the networking account.
-- **Step 3 – Inspect:** The GWLB passes the traffic to the security appliance.
-- **Step 4 – Return:** The appliance returns the traffic to the GWLB, and it continues to its destination.
-- **Step 5 – Monitor:** CloudWatch tracks load balancer and appliance metrics.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -83,7 +64,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **NLB + interface VPC endpoint (A):** An NLB with an interface endpoint exposes a service, but it does not transparently pass traffic through an appliance and return it for inspection, as a GWLB does.
 - **ALB in the application accounts sending traffic to the appliance (B):** An ALB is an application-layer load balancer, and it is not designed to send traffic through a security appliance.
@@ -91,7 +72,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

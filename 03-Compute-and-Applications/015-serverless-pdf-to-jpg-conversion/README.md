@@ -52,26 +52,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon S3, AW
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon S3:** Stores the original .pdf files and the converted .jpg files.
-- **S3 event notification:** Invokes the function on every new upload.
-- **AWS Lambda:** Runs the conversion and scales with the number of uploads.
-- **Amazon CloudWatch:** Monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Upload:** Save the .pdf files to Amazon S3.
-- **Step 2 – Trigger:** Configure an S3 PUT event to invoke an AWS Lambda function.
-- **Step 3 – Convert:** The Lambda function converts the file to .jpg.
-- **Step 4 – Store:** The function stores the .jpg file back in Amazon S3.
-- **Step 5 – Monitor:** Use CloudWatch to watch invocations, errors and duration.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -84,7 +65,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **PDFs in DynamoDB with DynamoDB Streams + Lambda:** DynamoDB has an item size limit of 400 KB, so 5 MB files do not fit, and it is far more expensive than S3 for large files.
 - **Elastic Beanstalk with EC2 and EBS storage:** EBS volumes belong to one instance and do not scale as shared storage, and always-on EC2 instances cost more than Lambda.
@@ -92,7 +73,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

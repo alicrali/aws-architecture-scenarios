@@ -52,27 +52,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AWS App2Container:** Containerizes the existing application and generates deployment artifacts.
-- **Amazon ECR:** Holds the container image.
-- **AWS CloudFormation:** Deploys the stack the same way every time.
-- **Amazon ECS on AWS Fargate:** Runs the containers with no servers to manage.
-- **Amazon CloudWatch:** Metrics that drive scaling, plus monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Containerize:** App2Container turns the application into a container image.
-- **Step 2 – Store:** The image is pushed to Amazon ECR.
-- **Step 3 – Deploy:** CloudFormation creates the ECS service on Fargate.
-- **Step 4 – Serve:** Fargate tasks handle customer traffic.
-- **Step 5 – Scale:** CloudWatch metrics trigger ECS service auto scaling.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -86,7 +66,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **App2Container + ECS on Amazon EC2:** You must patch, scale, and manage the EC2 instances, which is more operational work than Fargate.
 - **App Runner to containerize + ECS on Fargate:** App Runner does not containerize an existing application and does not deploy to ECS. It is a separate service that runs containers on its own.
@@ -94,7 +74,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

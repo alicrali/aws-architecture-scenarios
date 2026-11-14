@@ -50,24 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon Kinesi
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon Kinesis Data Streams:** Ingests the transactions and shares them with several consumers in near real time.
-- **AWS Lambda:** Removes the sensitive data from every transaction.
-- **Amazon DynamoDB:** Document database for low-latency retrieval of the sanitized data.
-
-### How the Services Work Together
-
-- **Step 1 – Stream:** Stream the transactions into Amazon Kinesis Data Streams.
-- **Step 2 – Sanitize:** Use the AWS Lambda integration to remove the sensitive data from every transaction.
-- **Step 3 – Store:** Store the sanitized transactions in Amazon DynamoDB.
-- **Step 4 – Share:** The other applications consume the transactions off the Kinesis data stream.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -80,7 +63,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **DynamoDB with a rule to remove sensitive data on write, DynamoDB Streams to share:** DynamoDB has no rule feature that removes data on write, so the sensitive data would be stored and then shared through the stream.
 - **Kinesis Data Firehose to DynamoDB and S3, others read from S3:** Firehose does not deliver to DynamoDB, and reading from S3 files is not near real time.
@@ -88,7 +71,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

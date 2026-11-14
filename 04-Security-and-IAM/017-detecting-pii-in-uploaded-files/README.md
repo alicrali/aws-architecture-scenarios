@@ -53,27 +53,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon S3, Am
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon S3 bucket:** Secure transfer point for the uploaded files.
-- **Amazon Macie:** Managed service that discovers PII in S3 objects.
-- **Amazon EventBridge:** Receives the Macie findings.
-- **Amazon SNS:** Sends the alert to the administrators.
-
-### How the Services Work Together
-
-- **Step 1 – Land:** Use an Amazon S3 bucket as the secure transfer point.
-- **Step 2 – Scan:** Use Amazon Macie to scan the objects in the bucket.
-- **Step 3 – Alert:** When Macie finds PII, use Amazon SNS to notify the administrators.
-- **Step 4 – Remove:** The administrators remove the objects that contain PII.
-
-> **Note:** To make the removal fully automatic, an AWS Lambda function can be added as another subscriber of the SNS topic to delete the flagged object.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -87,7 +67,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **S3 + Amazon Inspector + S3 Lifecycle policy:** Amazon Inspector scans workloads for software vulnerabilities, not objects for PII, and a Lifecycle policy removes objects by age, not by content.
 - **Custom scanning in Lambda + SNS:** It needs custom scanning algorithms to be built and maintained, which is the most development effort, and Lambda is not suited to scanning 200 GB files.
@@ -95,7 +75,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

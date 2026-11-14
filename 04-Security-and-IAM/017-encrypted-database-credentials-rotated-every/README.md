@@ -51,27 +51,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1). The EC2 appli
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AWS KMS key:** Encrypts the secret.
-- **AWS Secrets Manager:** Stores the credentials and rotates them automatically.
-- **Association with the Aurora DB cluster:** Lets Secrets Manager change the database credentials.
-- **Custom rotation period of 14 days:** Matches the security guideline.
-- **Amazon EC2 application tier:** Reads the current secret when it needs to connect.
-
-### How the Services Work Together
-
-- **Step 1 – Encrypt:** Create a KMS key for the secret.
-- **Step 2 – Store:** Create the secret with the database credentials in Secrets Manager.
-- **Step 3 – Associate:** Link the secret to the Aurora DB cluster.
-- **Step 4 – Schedule:** Set the rotation period to 14 days.
-- **Step 5 – Use:** The application retrieves the latest credentials from the secret.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -86,7 +66,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **Parameter Store + SecureString + custom Lambda rotation:** Parameter Store has no built-in rotation, so the company must write, run, and maintain a Lambda function to rotate the password.
 - **Credentials in a file on an encrypted EFS file system + Lambda rotation:** It needs custom rotation code and file permission management, and it spreads the credentials across file systems that the instances mount.
@@ -94,7 +74,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

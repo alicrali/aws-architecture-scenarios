@@ -53,27 +53,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon SQS queue:** Buffers requests and batches, so bursts do not overwhelm the models.
-- **Amazon ECS services:** Run each ML model as a long-lived container that loads its model data once.
-- **ECS Auto Scaling:** Scales the services and the cluster capacity based on the size of the queue.
-- **Amazon S3:** Stores the model data fetched at startup.
-- **Amazon CloudWatch:** Provides the queue metrics that drive scaling, plus monitoring and alerting.
-
-### How the Services Work Together
-
-- **Step 1 – Submit:** Users send requests to the asynchronous API.
-- **Step 2 – Queue:** The requests are stored in the SQS queue.
-- **Step 3 – Load:** Each ECS service loads its model data from S3 into memory at startup.
-- **Step 4 – Process:** The services read from the queue and process the requests.
-- **Step 5 – Scale:** Auto scaling adds or removes services and cluster capacity based on the queue size.
-
----
-
-## 5. AWS Services to Remember
+## 4. AWS Services to Remember
 
 | AWS Service | Main Responsibility |
 |---|---|
@@ -87,7 +67,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About the Other Options
+## 5. Why We Should Not Think About the Other Options
 
 - **API + NLB + Lambda (A):** A Network Load Balancer cannot invoke Lambda functions, and loading 1 GB of model data on each Lambda start is costly.
 - **API + ALB + ECS (B):** An ALB sends requests directly to the services with no buffer, so batches of thousands of requests can overwhelm them, and scaling on traffic is a weaker signal than queue size.
@@ -95,7 +75,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 

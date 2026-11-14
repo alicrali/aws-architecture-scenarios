@@ -50,38 +50,7 @@ The architecture sits in the AWS Cloud, in one Region (us-east-1).
 
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **AWS CloudTrail:** Records EC2 API calls as management events.
-- **Amazon EventBridge rule:** Filters for the `CreateImage` API call.
-- **Amazon SNS topic:** Delivers the alert to subscribers.
-
-### How the Services Work Together
-
-- **Step 1 – Capture:** CloudTrail records every EC2 API call in the account.
-- **Step 2 – Match:** Create an EventBridge rule with an event pattern for `CreateImage`.
-- **Step 3 – Target:** Set an Amazon SNS topic as the rule's target.
-- **Step 4 – Subscribe:** Add the administrators' email, SMS or HTTPS endpoint as topic subscribers.
-- **Step 5 – Alert:** When anyone calls `CreateImage`, the rule fires and SNS sends the alert.
-
-### Example Event Pattern
-
-```json
-{
-  "source": ["aws.ec2"],
-  "detail-type": ["AWS API Call via CloudTrail"],
-  "detail": {
-    "eventSource": ["ec2.amazonaws.com"],
-    "eventName": ["CreateImage"]
-  }
-}
-```
-
----
-
-## 5. Why We Should Not Think About these Options
+## 4. Why We Should Not Think About these Options
 
 - **Lambda function querying CloudTrail logs:** Requires custom code, a schedule or trigger, and maintenance, so overhead is higher than a managed rule.
 - **CloudTrail + SNS on S3 log delivery + Athena table and queries:** Several services to configure, logs arrive in batches, and the queries are manual and not real-time.
@@ -89,7 +58,7 @@ The architecture uses:
 
 ---
 
-## 6. Takeaways
+## 5. Takeaways
 
 Remember these relationships:
 

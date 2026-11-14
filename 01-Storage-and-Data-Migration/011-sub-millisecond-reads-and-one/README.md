@@ -49,24 +49,7 @@ The architecture sits in one AWS Region.
 7. Athena reads the data directly from Amazon S3.
 ---
 
-## 4. Recommended AWS Solution
-
-The architecture uses:
-
-- **Amazon DynamoDB with DAX:** Single-digit millisecond reads from DynamoDB, and microsecond reads from the DAX cache.
-- **DynamoDB table export to Amazon S3:** Managed export of table data, with no impact on table performance and no custom script.
-- **Amazon Athena:** Serverless SQL queries directly on the data in Amazon S3.
-
-### How the Services Work Together
-
-- **Step 1 – Store:** Keep game data in an Amazon DynamoDB table.
-- **Step 2 – Accelerate:** Put a DAX cluster in front of the table for frequently accessed reads.
-- **Step 3 – Export:** Use DynamoDB table export to send the data to an Amazon S3 bucket.
-- **Step 4 – Query:** Run one-time queries on the exported data in S3 by using Amazon Athena.
-
----
-
-## 5. Design Details
+## 4. Design Details
 
 | Topic | Decision |
 |---|---|
@@ -78,7 +61,7 @@ The architecture uses:
 
 ---
 
-## 6. Why We Should Not Think About these Options
+## 5. Why We Should Not Think About these Options
 
 - **A. RDS for frequent data + periodic custom script to export to S3:** RDS cannot deliver sub-millisecond reads, and a custom export script is code to write, run and maintain.
 - **B. Store everything directly in S3 + Lifecycle to Glacier Deep Archive + Athena:** S3 does not provide sub-millisecond reads for a game. Data in S3 Glacier Deep Archive cannot be queried by Athena until it is restored, which makes one-time queries slow and awkward.
@@ -86,7 +69,7 @@ The architecture uses:
 
 ---
 
-## 7. Takeaways
+## 6. Takeaways
 
 Remember these relationships:
 
