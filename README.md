@@ -21,6 +21,7 @@ This repository is organized as an educational study resource. Each scenario is 
 - [Monitoring and Optimization](06-Monitoring-and-Optimization/README.md) — observability, queue-driven scaling, and cost controls.
 - [Advanced Architecture Scenarios](07-Advanced-Architecture-Scenarios/README.md) — event-driven systems, streaming, and multi-service patterns.
 - [Architecture Decision Records](08-Architecture-Decision-Records/README.md) — capture significant design decisions and their trade-offs.
+- [Messaging](09-Messaging/README.md) — queues, notifications, event-driven integration, and streaming.
 
 ## How to study a scenario
 
