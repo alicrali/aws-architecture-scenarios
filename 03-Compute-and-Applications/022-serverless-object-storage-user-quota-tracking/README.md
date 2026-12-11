@@ -37,6 +37,8 @@ A company is building an object storage service with two subscription levels.
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 > Diagram: see `project-11-storage-quota.eraserdiagram` (paste into Eraser as a Cloud Architecture diagram).
 
 ### Architecture Flow

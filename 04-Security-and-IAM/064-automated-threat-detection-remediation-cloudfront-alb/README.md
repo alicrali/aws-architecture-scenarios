@@ -37,6 +37,8 @@ A company needs a security solution for a two-tier web application deployed on A
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon CloudFront serves the users from the edge, and the ALB and the EC2 instances run in one VPC that spans two Availability Zones.

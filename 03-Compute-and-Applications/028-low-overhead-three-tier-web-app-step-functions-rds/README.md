@@ -36,6 +36,8 @@ A company needs to design a cost-effective, highly available, three-tier web app
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture sits in the AWS Cloud, in one Region (us-east-1), with Amazon CloudFront serving the global users from the edge. The application tier and the database run in a VPC that spans two Availability Zones.

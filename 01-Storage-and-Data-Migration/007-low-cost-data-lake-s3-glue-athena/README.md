@@ -35,6 +35,8 @@ A company needs a solution to store large-scale datasets from business applicati
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon S3, AWS Glue and Amazon Athena are regional managed services.

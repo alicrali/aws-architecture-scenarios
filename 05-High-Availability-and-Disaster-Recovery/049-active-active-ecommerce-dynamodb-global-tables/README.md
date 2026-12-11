@@ -39,6 +39,8 @@ Design the database tier for an e-commerce application deployed on AWS.
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture spans two AWS Regions (us-east-1 and eu-west-1) in the AWS Cloud.

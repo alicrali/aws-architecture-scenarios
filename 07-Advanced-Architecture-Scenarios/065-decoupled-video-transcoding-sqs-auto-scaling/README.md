@@ -40,6 +40,8 @@ A company needs a solution for a web-based video transcoding application.
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture sits in the AWS Cloud, in one Region (us-east-1). The transcoding backends run in a VPC, and the other services are regional managed services.

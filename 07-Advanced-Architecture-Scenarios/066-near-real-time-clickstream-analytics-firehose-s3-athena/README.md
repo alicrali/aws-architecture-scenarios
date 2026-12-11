@@ -34,6 +34,8 @@ A company will collect clickstream data from multiple online shopping websites i
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture sits in the AWS Cloud, in one Region (us-east-1). Amazon Data Firehose, Amazon S3, Amazon Athena and Amazon QuickSight are regional managed services.

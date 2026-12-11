@@ -42,6 +42,8 @@ A company is building a two-tier e-commerce website for a global user base.
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 > Diagram: see the Eraser file, diagram "Project 12 - Two-Tier Global E-Commerce Website on AWS".
 
 ### Architecture Flow

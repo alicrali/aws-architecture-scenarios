@@ -36,6 +36,8 @@ A company runs a multi-tier online application on-premises and needs cloud burst
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 > Diagram: see the Eraser file, diagram "Project 13 - Cloud Bursting from On-Premises to AWS".
 
 ### Architecture Flow

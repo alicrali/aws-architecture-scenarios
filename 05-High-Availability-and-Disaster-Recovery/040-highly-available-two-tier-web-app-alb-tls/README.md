@@ -60,6 +60,8 @@ The app tier and the database tier never share a route table.
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture sits in the AWS Cloud, in one Region (us-east-1), in one VPC across two Availability Zones.

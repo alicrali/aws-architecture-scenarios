@@ -34,6 +34,8 @@ A company needs a security solution for a two-tier web application deployed on A
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture sits in the AWS Cloud, in one Region (us-east-1), inside one VPC that spans two Availability Zones.

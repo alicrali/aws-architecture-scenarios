@@ -38,6 +38,8 @@ A company needs object storage for an application hosted on AWS.
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 > Diagram: see the Eraser file, diagram "Project 10 - Encrypted Highly Available Object Storage on S3".
 
 ### Architecture Flow

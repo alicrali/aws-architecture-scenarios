@@ -37,6 +37,8 @@ A company needs a cost-effective solution to serve the static content of a websi
 
 ## 3. Architecture
 
+![Architecture diagram](architecture.png)
+
 ### Architecture Flow
 
 The architecture sits in the AWS Cloud. Amazon CloudFront serves the users from the edge, and the Amazon S3 bucket is in one Region (us-east-1).
