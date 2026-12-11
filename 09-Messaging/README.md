@@ -20,3 +20,4 @@ Scenarios focused on queues, notifications, event-driven integration, fan-out, o
 - [#052 — Asynchronous ML Model Microservices with Amazon SQS and Amazon ECS Auto Scaling](052-asynchronous-ml-model-microservices-with/README.md)
 - [#053 — Real-Time Transaction Streaming with Amazon Kinesis Data Streams, AWS Lambda and Amazon DynamoDB](053-real-time-transaction-streaming-with/README.md)
 - [#054 — Serverless Contact Form for an S3 Static Website with API Gateway, AWS Lambda, and Amazon SNS](054-serverless-contact-form-for-an/README.md)
+- [#068 — Decoupled Video Transcoding with Free and Paid Tiers Using Amazon SQS, Auto Scaling and Amazon S3](068-decoupled-video-transcoding-sqs-auto-scaling/README.md)

@@ -12,3 +12,7 @@ Scenarios focused on application platforms, serverless workloads, containers, an
 - [#017 — Serverless PDF-to-JPG Conversion with Amazon S3 and AWS Lambda](017-serverless-pdf-to-jpg-conversion/README.md)
 - [#018 — Scalable and Cost-Effective Video Processing with Amazon ECS on AWS Fargate](018-scalable-and-cost-effective-video/README.md)
 - [#019 — Serverless One-Deal-a-Day Website with Amazon S3, Amazon CloudFront, API Gateway, AWS Lambda and Amazon DynamoDB](019-serverless-one-deal-a-day/README.md)
+- [#057 — Serverless Object Storage with Per-User Quota Tracking and Threshold Notifications](057-serverless-object-storage-user-quota-tracking/README.md)
+- [#058 — Two-Tier Global E-Commerce Website with CloudFront, S3, ALB, Auto Scaling and Aurora](058-two-tier-global-ecommerce-website-cloudfront-aurora/README.md)
+- [#059 — Cloud Bursting from On-Premises to AWS with Route 53, ALB, Auto Scaling and Direct Connect](059-cloud-bursting-on-premises-to-aws-direct-connect/README.md)
+- [#060 — Low-Overhead Three-Tier Web Application with Amazon CloudFront, AWS Step Functions and Amazon RDS Multi-AZ](060-low-overhead-three-tier-web-app-step-functions-rds/README.md)

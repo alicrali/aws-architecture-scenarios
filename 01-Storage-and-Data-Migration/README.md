@@ -11,3 +11,5 @@ Scenarios focused on object, file, and block storage, hybrid access, analytics s
 - [#005 — Highly Available Low-Latency Block Storage for a Windows Application with Amazon FSx for NetApp ONTAP](005-highly-available-low-latency-block/README.md)
 - [#006 — Ingesting Edge Device Alerts with Amazon Kinesis Data Firehose, Amazon S3 and S3 Glacier](006-ingesting-edge-device-alerts-with/README.md)
 - [#007 — Cost-Effective Migration of Millions of Small Files with AWS DataSync and S3 Glacier Storage Classes](007-cost-effective-migration-of-millions/README.md)
+- [#055 — Low-Cost Data Lake with Amazon S3, AWS Glue and Amazon Athena](055-low-cost-data-lake-s3-glue-athena/README.md)
+- [#056 — Encrypted, Highly Available Object Storage with S3, SSE-KMS and Intelligent-Tiering](056-encrypted-high-availability-object-storage-sse-kms/README.md)

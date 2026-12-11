@@ -11,3 +11,6 @@ Scenarios focused on identity federation, least privilege, data protection, cred
 - [#024 — Single Sign-On Across AWS Accounts with AWS IAM Identity Center and an On-Premises Active Directory](024-single-sign-on-across-aws/README.md)
 - [#025 — Secure External Support Access with AWS IAM Identity Center and AWS Systems Manager Session Manager](025-secure-external-support-access-with/README.md)
 - [#026 — Routing AWS Account Notifications by Category with Root Email Aliases and Alternate Contacts](026-routing-aws-account-notifications-by/README.md)
+- [#061 — Protected Global Static Website with Amazon S3, Amazon CloudFront, AWS WAF and AWS Shield](061-protected-global-static-website-cloudfront-waf/README.md)
+- [#062 — Cost-Effective Protection for a Two-Tier Web Application with AWS WAF, AWS Shield Standard and Security Groups](062-cost-effective-waf-shield-two-tier-web-app/README.md)
+- [#063 — Automated Threat Detection and Remediation for a CloudFront and ALB Web Application](063-automated-threat-detection-remediation-cloudfront-alb/README.md)

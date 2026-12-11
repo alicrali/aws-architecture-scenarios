@@ -4,3 +4,5 @@ Scenarios focused on event-driven integration, ordered processing, streaming, an
 
 ## Scenarios
 
+- [#067 — Near-Real-Time Clickstream Analytics with Amazon Data Firehose, Amazon S3, Amazon Athena and Amazon QuickSight](067-near-real-time-clickstream-analytics-firehose-s3-athena/README.md)
+
