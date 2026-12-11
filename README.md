@@ -35,7 +35,7 @@ Scenarios are educational examples, not deployment instructions. Confirm current
 
 ## Scenario organization
 
-Each scenario lives in its own directory and contains a `README.md` and an `architecture.png`. Scenario IDs are unique across the repository, assigned sequentially in category order; the topic slug identifies the scenario.
+Each scenario lives in its own directory and contains a `README.md` and an `architecture.png`. Scenario IDs are unique across the repository and follow an approximate beginner-to-advanced progression (#001 to #068), based on service count and architectural complexity; the topic slug identifies the scenario.
 
 ## Contributing
 

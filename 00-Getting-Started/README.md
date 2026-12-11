@@ -11,4 +11,4 @@ Start with the architecture fundamentals, then use the Well-Architected Framewor
 
 ## Working with this repository
 
-Each numbered scenario directory is independent. Read its `README.md` and open `architecture.png` alongside it. Scenario IDs are unique across the repository and assigned sequentially in category order; the topic slug identifies the scenario.
+Each numbered scenario directory is independent. Read its `README.md` and open `architecture.png` alongside it. Scenario IDs are unique across the repository and follow an approximate beginner-to-advanced progression (#001 to #068), based on service count and architectural complexity; the topic slug identifies the scenario.
