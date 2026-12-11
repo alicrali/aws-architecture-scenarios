@@ -9,7 +9,6 @@ Scenarios focused on fault tolerance, multi-AZ designs, failover, and recovery o
 - [#029 — Scalable and Highly Available Three-Tier Application with AWS Elastic Beanstalk, Amazon RDS Multi-AZ and Amazon S3](029-scalable-and-highly-available-three/README.md)
 - [#030 — Highly Available and Scalable Content Management System with Application Load Balancer, Auto Scaling and Amazon Aurora](030-highly-available-and-scalable-content/README.md)
 - [#031 — Continuously Available DynamoDB for a Gaming Platform with Global Tables, Provisioned Capacity and Auto Scaling](031-continuously-available-dynamodb-for-a/README.md)
-- [#032 — Warm Standby Disaster Recovery with Amazon Route 53 Failover and Amazon Aurora Global Database](032-warm-standby-disaster-recovery-with/README.md)
 - [#033 — Resilient Three-Tier Web Application with Multi-AZ EC2 Auto Scaling, Amazon RDS Multi-AZ, and Amazon CloudFront](033-resilient-three-tier-web-application/README.md)
 - [#034 — Resilient Order Processing with ALB, EC2 Auto Scaling, Amazon SQS, and Amazon RDS Multi-AZ](034-resilient-order-processing-with-alb/README.md)
 - [#035 — Fault-Tolerant Legacy Applications with AMIs, EC2 Across Availability Zones, and a Network Load Balancer](035-fault-tolerant-legacy-applications-with/README.md)
